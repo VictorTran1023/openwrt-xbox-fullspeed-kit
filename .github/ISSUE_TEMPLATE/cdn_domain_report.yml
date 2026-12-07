@@ -1,0 +1,57 @@
+name: "📡 新下载域名 / 运营商 CDN 漂移反馈"
+description: "提交新发现的 Xbox / 微软商店下载域名、封面裂图域名，或各地运营商 .cn CDN 解析漂移情况"
+title: "[域名/CDN] "
+labels:
+  - "domain-report"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢分享实测数据！提交前请先脱敏你的公网 IP、订阅链接、MAC 地址及个人账号信息。
+  - type: dropdown
+    id: isp
+    attributes:
+      label: "宽带运营商"
+      options:
+        - "中国电信"
+        - "中国联通"
+        - "中国移动"
+        - "中国广电"
+        - "其他 / 校园网"
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: "所在省市与 Xbox 商店区服"
+      placeholder: "例如：上海 / 港服（或美服、日服、土服）"
+    validations:
+      required: true
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: "遇到的现象"
+      options:
+        - "发现新的国际下载域名 / SRV CNAME（未触发 302）"
+        - ".xboxlive.cn 解析漂移到海外 IP 导致降速"
+        - "冷门游戏国内 .cn 无缓存（404 / 安装已停止）"
+        - "游戏库封面 / 商店图片或宣传片无法加载"
+        - "其他实测反馈"
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: "涉及游戏名称或页面（可选）"
+      placeholder: "例如：双人成行 / 完整媒体柜封面 / PC Xbox App"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "相关域名与诊断输出"
+      description: "请贴出抓包域名、`nslookup` 或 `curl -sI` 返回头（注意移除个人隐私信息）"
+      render: shell
+      placeholder: |
+        nslookup dlassets2.xboxlive.cn 223.5.5.5
+        curl -sI http://xvcf1.xboxlive.com/test | grep -iE "HTTP/|Location:"
+    validations:
+      required: true

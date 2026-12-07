@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="OpenWrt Xbox Full-Speed Kit Hero Banner">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="380" rx="20" ry="20"/>
+    </clipPath>
+    <clipPath id="emblemClip">
+      <circle cx="122" cy="136" r="50"/>
+    </clipPath>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b10"/>
+      <stop offset="48%" stop-color="#0b1f14"/>
+      <stop offset="100%" stop-color="#081420"/>
+    </linearGradient>
+    <radialGradient id="glowGreen" cx="18%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#107C10" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#107C10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="86%" cy="76%" r="46%">
+      <stop offset="0%" stop-color="#00b5e2" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="55%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="emblemRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#00b5e2"/>
+    </linearGradient>
+    <linearGradient id="emblemBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#0c2438"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#107C10"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <linearGradient id="barGradCyan" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base dark gradient + grid + radial auras -->
+    <rect x="0" y="0" width="1200" height="380" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="1200" height="380" fill="url(#grid)"/>
+    <rect x="0" y="0" width="1200" height="380" fill="url(#glowGreen)"/>
+    <rect x="0" y="0" width="1200" height="380" fill="url(#glowCyan)"/>
+
+    <!-- Subtle decorative signal arcs top-right -->
+    <circle cx="1140" cy="40" r="140" fill="none" stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1"/>
+    <circle cx="1140" cy="40" r="210" fill="none" stroke="#4ade80" stroke-opacity="0.05" stroke-width="1" stroke-dasharray="6 8"/>
+
+    <!-- Top thin glowing accent bar -->
+    <rect x="0" y="0" width="1200" height="3" fill="url(#titleGrad)"/>
+
+    <!-- Left Custom Emblem (Xbox-inspired sphere + speed arrow + router ring) -->
+    <g>
+      <circle cx="122" cy="136" r="66" fill="none" stroke="#22c55e" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5 5"/>
+      <circle cx="122" cy="136" r="57" fill="none" stroke="url(#emblemRing)" stroke-opacity="0.55" stroke-width="2"/>
+      <circle cx="122" cy="136" r="50" fill="url(#emblemBg)"/>
+      <!-- Crossed dynamic sphere arcs clipped to inner circle -->
+      <g clip-path="url(#emblemClip)">
+        <path d="M 78 96 Q 122 128 166 178" fill="none" stroke="#4ade80" stroke-opacity="0.32" stroke-width="11" stroke-linecap="round"/>
+        <path d="M 166 96 Q 122 128 78 178" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="11" stroke-linecap="round"/>
+      </g>
+      <!-- High-speed download arrow -->
+      <path d="M 122 104 L 122 152" stroke="#f8fafc" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M 103 135 L 122 155 L 141 135" fill="none" stroke="#4ade80" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="101" y1="168" x2="143" y2="168" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Header Pill Tag -->
+    <rect x="214" y="54" width="526" height="28" rx="14" fill="#0f291c" stroke="#22c55e" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="232" cy="68" r="4" fill="#4ade80"/>
+    <text x="245" y="72.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="#86efac">OPENWRT 22.03 ~ 25.12+  •  FW4 / NFTABLES  •  INSPIRED BY XBOXDOWNLOAD</text>
+
+    <!-- Main Title -->
+    <text x="214" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="43" font-weight="800" letter-spacing="-0.6" fill="#f8fafc">
+      OpenWrt Xbox <tspan fill="url(#titleGrad)">Full-Speed Kit</tspan>
+    </text>
+
+    <!-- Subtitle (Chinese) -->
+    <text x="214" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="600" fill="#e2e8f0">透明代理环境下的 Xbox 满速下载与零冲突分流套件</text>
+
+    <!-- Tagline -->
+    <text x="214" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#94a3b8">独立内网 VIP 零改 LuCI :80  ·  对齐源码四通道 HTTP 302 回国服 CDN  ·  媒体库封面防蓝框  ·  256MB 路由稳跑</text>
+
+    <!-- Right Mini Throughput Telemetry Card -->
+    <g>
+      <rect x="938" y="60" width="210" height="148" rx="14" fill="#0b1620" fill-opacity="0.92" stroke="#1e3a4c" stroke-width="1"/>
+      <circle cx="956" cy="80" r="3.8" fill="#22c55e"/>
+      <text x="966" y="84" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="700" fill="#94a3b8">4-CH 302 ACTIVE</text>
+      <rect x="1086" y="70" width="48" height="19" rx="5" fill="#14532d"/>
+      <text x="1110" y="83" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#4ade80">v1.0.0</text>
+      <!-- Mini bar chart representing sustained download throughput -->
+      <rect x="958" y="148" width="12" height="24" rx="3" fill="#1e293b"/>
+      <rect x="976" y="138" width="12" height="34" rx="3" fill="#1e293b"/>
+      <rect x="994" y="118" width="12" height="54" rx="3" fill="url(#barGrad)"/>
+      <rect x="1012" y="108" width="12" height="64" rx="3" fill="url(#barGrad)"/>
+      <rect x="1030" y="102" width="12" height="70" rx="3" fill="url(#barGrad)"/>
+      <rect x="1048" y="106" width="12" height="66" rx="3" fill="url(#barGrad)"/>
+      <rect x="1066" y="100" width="12" height="72" rx="3" fill="url(#barGradCyan)"/>
+      <rect x="1084" y="98" width="12" height="74" rx="3" fill="url(#barGradCyan)"/>
+      <rect x="1102" y="101" width="12" height="71" rx="3" fill="url(#barGradCyan)"/>
+      <rect x="1120" y="96" width="12" height="76" rx="3" fill="url(#barGradCyan)"/>
+      <line x1="954" y1="176" x2="1134" y2="176" stroke="#1e293b" stroke-width="1"/>
+      <text x="956" y="195" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#64748b">VIP .254:80</text>
+      <text x="1132" y="195" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#4ade80">186 Mbps</text>
+    </g>
+
+    <!-- Bottom Row: 4 Metric Cards (each 256x96, gap 24, margin 52) -->
+    <!-- Card 1: Speed -->
+    <g>
+      <rect x="52" y="250" width="256" height="96" rx="12" fill="#0d1822" fill-opacity="0.92" stroke="#1f3a2c" stroke-width="1"/>
+      <rect x="52" y="250" width="256" height="4" rx="2" fill="#22c55e"/>
+      <text x="74" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#86efac">国内 CDN 实测速率</text>
+      <text x="74" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="800" fill="#ffffff">186+ Mbps</text>
+      <text x="74" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94a3b8">200M 宽带满速直连跑满</text>
+    </g>
+
+    <!-- Card 2: Zero Proxy Traffic -->
+    <g>
+      <rect x="332" y="250" width="256" height="96" rx="12" fill="#0d1822" fill-opacity="0.92" stroke="#163b4d" stroke-width="1"/>
+      <rect x="332" y="250" width="256" height="4" rx="2" fill="#00b5e2"/>
+      <text x="354" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#67e8f9">代理订阅流量消耗</text>
+      <text x="354" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="800" fill="#ffffff">0 Bytes</text>
+      <text x="354" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94a3b8">nftables 内核层直通旁路</text>
+    </g>
+
+    <!-- Card 3: Cover Art -->
+    <g>
+      <rect x="612" y="250" width="256" height="96" rx="12" fill="#0d1822" fill-opacity="0.92" stroke="#1a3954" stroke-width="1"/>
+      <rect x="612" y="250" width="256" height="4" rx="2" fill="#38bdf8"/>
+      <text x="634" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#7dd3fc">游戏库与商店封面</text>
+      <text x="634" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="800" fill="#ffffff">1.1s 全彩秒刷</text>
+      <text x="634" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94a3b8">6 域名精准分流告别蓝框</text>
+    </g>
+
+    <!-- Card 4: Tiny Memory -->
+    <g>
+      <rect x="892" y="250" width="256" height="96" rx="12" fill="#0d1822" fill-opacity="0.92" stroke="#342654" stroke-width="1"/>
+      <rect x="892" y="250" width="256" height="4" rx="2" fill="#a855f7"/>
+      <text x="914" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#d8b4fe">额外运行内存占用</text>
+      <text x="914" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="800" fill="#ffffff">&lt; 1 MB RAM</text>
+      <text x="914" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94a3b8">独立 VIP 零改后台 80 端口</text>
+    </g>
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="0.75" y="0.75" width="1198.5" height="378.5" rx="20" ry="20" fill="none" stroke="#1f3b2c" stroke-width="1.5"/>
+</svg>

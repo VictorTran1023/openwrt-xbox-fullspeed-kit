@@ -1,0 +1,57 @@
+name: "🐛 脚本安装或透明代理分流问题"
+description: "反馈 install.sh 执行报错、nftables 规则冲突或分流不生效问题"
+title: "[Bug] "
+labels:
+  - "bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请填写基础环境与脱敏后的自检输出，方便快速定位问题（切勿上传订阅链接、密码或公网 IP）。
+  - type: input
+    id: env
+    attributes:
+      label: "路由器型号与 OpenWrt 版本"
+      placeholder: "例如：小米 AX3000T (MT7981B) / OpenWrt 25.12.6 (fw4 / apk)"
+    validations:
+      required: true
+  - type: dropdown
+    id: proxy
+    attributes:
+      label: "当前透明代理环境"
+      options:
+        - "无代理（纯直连 OpenWrt）"
+        - "ShellCrash (sing-box)"
+        - "HomeProxy"
+        - "Nikki / Mihomo"
+        - "OpenClash"
+        - "其他"
+    validations:
+      required: true
+  - type: dropdown
+    id: dns
+    attributes:
+      label: "DNS 组件"
+      options:
+        - "SmartDNS"
+        - "dnsmasq"
+        - "AdGuardHome"
+        - "MosDNS"
+        - "其他"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "问题描述与复现步骤"
+      placeholder: "请简述执行的命令与异常现象……"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "自检命令输出"
+      description: "建议附带 `xbox-mode status`、`pidof lighttpd`、`nft list table inet xbox_redir` 与 `curl -sI` 输出"
+      render: shell
+    validations:
+      required: true

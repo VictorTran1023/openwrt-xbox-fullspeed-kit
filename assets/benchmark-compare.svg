@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-label="Before vs After Comparison and 4-Channel HTTP 302 Terminal Self-Test">
+  <defs>
+    <clipPath id="outerClip">
+      <rect x="0" y="0" width="1200" height="470" rx="18" ry="18"/>
+    </clipPath>
+    <linearGradient id="afterBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="60%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#00b5e2"/>
+    </linearGradient>
+    <linearGradient id="beforeBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#outerClip)">
+    <!-- Outer dark background -->
+    <rect x="0" y="0" width="1200" height="470" fill="#080d13"/>
+
+    <!-- TOP-LEFT CARD: BEFORE -->
+    <g>
+      <rect x="28" y="24" width="558" height="242" rx="14" fill="#120d10" stroke="#7f1d1d" stroke-opacity="0.7" stroke-width="1.2"/>
+      <rect x="28" y="24" width="558" height="4" rx="2" fill="#ef4444"/>
+
+      <!-- Badge + Title -->
+      <rect x="50" y="45" width="76" height="24" rx="6" fill="#450a0a" stroke="#ef4444" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="88" y="61" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="800" fill="#fca5a5">BEFORE</text>
+      <text x="138" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#fecaca">传统直连 / 透明代理常见痛点</text>
+
+      <!-- Speed Bar -->
+      <text x="50" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#cbd5e1">外服直连欧美 CDN 速率</text>
+      <text x="564" y="99" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="13" font-weight="700" fill="#f87171">12 ~ 35 Mbps  (240~310 ms)</text>
+      <rect x="50" y="110" width="514" height="16" rx="8" fill="#1e293b"/>
+      <rect x="50" y="110" width="88" height="16" rx="8" fill="url(#beforeBar)"/>
+
+      <!-- 3 Concise Pain-Point Rows -->
+      <circle cx="58" cy="158" r="4" fill="#ef4444"/>
+      <text x="72" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#e2e8f0">
+        <tspan font-weight="700" fill="#fca5a5">误走透明代理：</tspan>50~150GB 游戏烧光订阅流量，256MB 路由易 OOM
+      </text>
+
+      <circle cx="58" cy="194" r="4" fill="#ef4444"/>
+      <text x="72" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#e2e8f0">
+        <tspan font-weight="700" fill="#fca5a5">一刀切全直连：</tspan>媒体库封面 TLS 握手超时，满屏蓝框裂图
+      </text>
+
+      <circle cx="58" cy="230" r="4" fill="#ef4444"/>
+      <text x="72" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#e2e8f0">
+        <tspan font-weight="700" fill="#fca5a5">传统反代教程：</tspan>被迫改掉 OpenWrt LuCI 默认 80 端口，升级易冲突
+      </text>
+    </g>
+
+    <!-- TOP-RIGHT CARD: AFTER -->
+    <g>
+      <rect x="614" y="24" width="558" height="242" rx="14" fill="#091511" stroke="#166534" stroke-opacity="0.8" stroke-width="1.2"/>
+      <rect x="614" y="24" width="558" height="4" rx="2" fill="url(#afterBar)"/>
+
+      <!-- Badge + Title -->
+      <rect x="636" y="45" width="70" height="24" rx="6" fill="#052e16" stroke="#22c55e" stroke-opacity="0.6" stroke-width="1"/>
+      <text x="671" y="61" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="800" fill="#86efac">AFTER</text>
+      <text x="718" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#dcfce7">本套件 · 独立 VIP + 四通道 302 + 内核分流</text>
+
+      <!-- Speed Bar -->
+      <text x="636" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#cbd5e1">自动切本地城域网 .cn CDN</text>
+      <text x="1150" y="99" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="13" font-weight="700" fill="#4ade80">166 ~ 186 Mbps  (200M 跑满)</text>
+      <rect x="636" y="110" width="514" height="16" rx="8" fill="#1e293b"/>
+      <rect x="636" y="110" width="480" height="16" rx="8" fill="url(#afterBar)"/>
+
+      <!-- 3 Concise Win Rows -->
+      <circle cx="644" cy="158" r="4" fill="#22c55e"/>
+      <text x="658" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#e2e8f0">
+        <tspan font-weight="700" fill="#86efac">nftables 内核旁路：</tspan>下载本体 0 字节进代理内核，CPU/内存零膨胀
+      </text>
+
+      <circle cx="644" cy="194" r="4" fill="#22c55e"/>
+      <text x="658" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#e2e8f0">
+        <tspan font-weight="700" fill="#86efac">6 域名精准 FakeIP：</tspan>商店宣传片与媒体库封面 1.1s 全彩秒刷
+      </text>
+
+      <circle cx="644" cy="230" r="4" fill="#22c55e"/>
+      <text x="658" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#e2e8f0">
+        <tspan font-weight="700" fill="#86efac">@lan 独立 .254 VIP：</tspan>LuCI 原生 80 端口零改动，xbox-mode 秒切
+      </text>
+    </g>
+
+    <!-- BOTTOM FULL-WIDTH TERMINAL CARD -->
+    <g>
+      <rect x="28" y="284" width="1144" height="162" rx="12" fill="#05080d" stroke="#1e293b" stroke-width="1.2"/>
+      <!-- Window title bar -->
+      <path d="M 28 296 Q 28 284 40 284 L 1160 284 Q 1172 284 1172 296 L 1172 318 L 28 318 Z" fill="#0f172a"/>
+      <line x1="28" y1="318" x2="1172" y2="318" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="50" cy="301" r="5.5" fill="#ef4444"/>
+      <circle cx="68" cy="301" r="5.5" fill="#f59e0b"/>
+      <circle cx="86" cy="301" r="5.5" fill="#22c55e"/>
+      <text x="110" y="305.5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12" fill="#94a3b8">root@OpenWrt:~#  sh /tmp/install.sh   —   4-Channel HTTP 302 Self-Test (192.168.1.254:80 -&gt; :8088)</text>
+      <text x="1150" y="305.5" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="700" fill="#4ade80">STATUS: ALL PASS</text>
+
+      <!-- Row 1 -->
+      <text x="52" y="348" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#22c55e">[OK]</text>
+      <text x="96" y="348" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.8" fill="#e2e8f0">xvcf1.xboxlive.com</text>
+      <text x="330" y="348" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.8" fill="#475569">--&gt;</text>
+      <text x="372" y="348" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#38bdf8">HTTP/1.1 302 Found</text>
+      <text x="548" y="348" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" fill="#94a3b8">Location: <tspan fill="#4ade80">http://assets1.xboxlive.cn/test</tspan></text>
+      <rect x="978" y="334" width="168" height="20" rx="5" fill="#052e16"/>
+      <text x="1062" y="348" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#86efac">主下载通道 1 (前台)</text>
+
+      <!-- Row 2 -->
+      <text x="52" y="375" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#22c55e">[OK]</text>
+      <text x="96" y="375" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.8" fill="#e2e8f0">xvcf2.xboxlive.com</text>
+      <text x="330" y="375" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.8" fill="#475569">--&gt;</text>
+      <text x="372" y="375" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#38bdf8">HTTP/1.1 302 Found</text>
+      <text x="548" y="375" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" fill="#94a3b8">Location: <tspan fill="#4ade80">http://assets2.xboxlive.cn/test</tspan></text>
+      <rect x="978" y="361" width="168" height="20" rx="5" fill="#082f49"/>
+      <text x="1062" y="375" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7dd3fc">主通道 2 + SRV 国际组</text>
+
+      <!-- Row 3 -->
+      <text x="52" y="402" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#22c55e">[OK]</text>
+      <text x="96" y="402" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.8" fill="#e2e8f0">dlassets.xboxlive.com</text>
+      <text x="330" y="402" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.8" fill="#475569">--&gt;</text>
+      <text x="372" y="402" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#38bdf8">HTTP/1.1 302 Found</text>
+      <text x="548" y="402" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" fill="#94a3b8">Location: <tspan fill="#4ade80">http://dlassets.xboxlive.cn/test</tspan></text>
+      <rect x="978" y="388" width="168" height="20" rx="5" fill="#172554"/>
+      <text x="1062" y="402" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#93c5fd">老游戏 / 兼容通道 1</text>
+
+      <!-- Row 4 -->
+      <text x="52" y="429" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#22c55e">[OK]</text>
+      <text x="96" y="429" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.8" fill="#e2e8f0">dlassets2.xboxlive.com</text>
+      <text x="330" y="429" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.8" fill="#475569">--&gt;</text>
+      <text x="372" y="429" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#38bdf8">HTTP/1.1 302 Found</text>
+      <text x="548" y="429" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" fill="#94a3b8">Location: <tspan fill="#4ade80">http://dlassets2.xboxlive.cn/test</tspan></text>
+      <rect x="978" y="415" width="168" height="20" rx="5" fill="#2e1065"/>
+      <text x="1062" y="429" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#d8b4fe">兼容通道 2 (防漂移锁定)</text>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="468.5" rx="18" ry="18" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+</svg>

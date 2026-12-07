@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  lint:
+    name: Shell / JSON / SVG / LF Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check LF line endings (no CRLF)
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          bad = []
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = [d for d in dirs if d != '.git']
+              for fn in files:
+                  path = os.path.join(root, fn)
+                  with open(path, 'rb') as f:
+                      if b'\r' in f.read():
+                          bad.append(path)
+          if bad:
+              print('CRLF detected in:', ', '.join(bad))
+              sys.exit(1)
+          print('All tracked files use LF line endings.')
+          PY
+
+      - name: POSIX shell syntax check (sh -n)
+        run: |
+          sh -n install.sh
+          sh -n scripts/xbox-mode
+          sh -n scripts/xbox-bypass-daemon.sh
+
+      - name: ShellCheck lint (POSIX sh, error severity)
+        run: |
+          command -v shellcheck >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck)
+          shellcheck --severity=error -s sh install.sh scripts/xbox-mode scripts/xbox-bypass-daemon.sh
+
+      - name: Validate JSON example templates
+        run: |
+          for f in examples/singbox-shellcrash/*.json; do
+            echo "Checking $f"
+            jq empty "$f"
+          done
+
+      - name: Validate SVG XML files
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          svgs = sorted(glob.glob('assets/*.svg'))
+          assert svgs, 'No SVG files found in assets/'
+          for s in svgs:
+              ET.parse(s)
+              print(f'SVG XML OK: {s}')
+          PY
