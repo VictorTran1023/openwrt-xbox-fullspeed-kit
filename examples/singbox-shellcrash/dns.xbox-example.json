@@ -1,0 +1,143 @@
+{
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns_proxy",
+        "type": "https",
+        "server": "1.1.1.1",
+        "server_port": 443,
+        "routing_mark": 7894,
+        "detour": "PROXY_GROUP",
+        "domain_resolver": "dns_resolver"
+      },
+      {
+        "tag": "dns_direct",
+        "type": "udp",
+        "server": "127.0.0.1",
+        "server_port": 6053,
+        "routing_mark": 7894,
+        "domain_resolver": "dns_resolver"
+      },
+      {
+        "tag": "dns_fakeip",
+        "type": "fakeip",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/16"
+      },
+      {
+        "tag": "dns_resolver",
+        "type": "udp",
+        "server": "223.5.5.5",
+        "server_port": 53,
+        "routing_mark": 7894
+      },
+      {
+        "tag": "dns_proxy_server",
+        "type": "udp",
+        "server": "223.5.5.5",
+        "server_port": 53,
+        "routing_mark": 7894
+      }
+    ],
+    "rules": [
+      { "clash_mode": "Direct", "server": "dns_direct" },
+      {
+        "clash_mode": "Global",
+        "query_type": ["A", "AAAA"],
+        "server": "dns_fakeip",
+        "rewrite_ttl": 1
+      },
+      {
+        "source_ip_cidr": ["192.168.1.80/32"],
+        "domain_suffix": [
+          "youtube.com", "googlevideo.com", "ytimg.com", "youtu.be", "yt.be",
+          "ggpht.com", "youtube-nocookie.com", "withyoutube.com",
+          "google.com", "googleapis.com", "gstatic.com", "googleusercontent.com",
+          "netflix.com", "netflix.net", "nflxvideo.net", "nflximg.net",
+          "nflximg.com", "nflxext.com", "nflxso.net", "fast.com",
+          "disneyplus.com", "disney-plus.net", "dssott.com", "bamgrid.com",
+          "twitch.tv", "ttvnw.net", "jtvnw.net", "twitchcdn.net",
+          "spotify.com", "scdn.co", "spotifycdn.com",
+          "primevideo.com", "aiv-cdn.net", "aiv-delivery.net", "pv-cdn.net",
+          "hbomax.com", "max.com", "crunchyroll.com", "vrv.co",
+          "plex.tv", "plex.direct", "vimeo.com", "vimeocdn.com",
+          "images-eds-ssl.xboxlive.com", "images-eds.xboxlive.com",
+          "store-images.s-microsoft.com", "store-images.microsoft.com",
+          "catalog.gamepass.com", "s7mbrstream.scene7.com"
+        ],
+        "query_type": ["A", "AAAA"],
+        "server": "dns_fakeip",
+        "rewrite_ttl": 1
+      },
+      {
+        "source_ip_cidr": ["192.168.1.80/32"],
+        "domain_suffix": [
+          "youtube.com", "googlevideo.com", "ytimg.com", "youtu.be", "yt.be",
+          "ggpht.com", "youtube-nocookie.com", "withyoutube.com",
+          "google.com", "googleapis.com", "gstatic.com", "googleusercontent.com",
+          "netflix.com", "netflix.net", "nflxvideo.net", "nflximg.net",
+          "nflximg.com", "nflxext.com", "nflxso.net", "fast.com",
+          "disneyplus.com", "disney-plus.net", "dssott.com", "bamgrid.com",
+          "twitch.tv", "ttvnw.net", "jtvnw.net", "twitchcdn.net",
+          "spotify.com", "scdn.co", "spotifycdn.com",
+          "primevideo.com", "aiv-cdn.net", "aiv-delivery.net", "pv-cdn.net",
+          "hbomax.com", "max.com", "crunchyroll.com", "vrv.co",
+          "plex.tv", "plex.direct", "vimeo.com", "vimeocdn.com",
+          "images-eds-ssl.xboxlive.com", "images-eds.xboxlive.com",
+          "store-images.s-microsoft.com", "store-images.microsoft.com",
+          "catalog.gamepass.com", "s7mbrstream.scene7.com"
+        ],
+        "server": "dns_proxy"
+      },
+      {
+        "source_ip_cidr": ["192.168.1.80/32"],
+        "server": "dns_direct"
+      },
+      {
+        "domain_suffix": [
+          "images-eds-ssl.xboxlive.com", "images-eds.xboxlive.com",
+          "store-images.s-microsoft.com", "store-images.microsoft.com",
+          "catalog.gamepass.com", "s7mbrstream.scene7.com"
+        ],
+        "query_type": ["A", "AAAA"],
+        "server": "dns_fakeip",
+        "rewrite_ttl": 1
+      },
+      {
+        "domain_suffix": [
+          "images-eds-ssl.xboxlive.com", "images-eds.xboxlive.com",
+          "store-images.s-microsoft.com", "store-images.microsoft.com",
+          "catalog.gamepass.com", "s7mbrstream.scene7.com"
+        ],
+        "server": "dns_proxy"
+      },
+      {
+        "domain_suffix": [
+          "xboxlive.com", "xboxlive.cn",
+          "delivery.mp.microsoft.com",
+          "5.xb.delivery.microsoft.com",
+          "assets1.xboxlive.com.edgesuite.net",
+          "cl-glcb907925.gcdn.co",
+          "cl-glcb907925.globalcdn.co",
+          "fg.microsoft.map.fastly.net",
+          "windowsupdate.com", "update.microsoft.com", "officecdn.microsoft.com",
+          "1drv.com", "1drv.ms", "livefilestore.com", "storage.live.com",
+          "sharepoint.com", "sharepointonline.com", "spoprod-a.akamaihd.net", "svc.ms",
+          "icloud.com", "icloud.com.cn", "icloud-content.com", "apple-cloudkit.com",
+          "cdn-apple.com", "mzstatic.com", "appldnld.apple.com", "aaplimg.com"
+        ],
+        "server": "dns_direct"
+      },
+      { "rule_set": ["cn"], "server": "dns_direct" },
+      {
+        "query_type": ["A", "AAAA"],
+        "server": "dns_fakeip",
+        "rewrite_ttl": 1
+      }
+    ],
+    "final": "dns_proxy",
+    "strategy": "ipv4_only",
+    "independent_cache": true,
+    "reverse_mapping": true
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "route": {
+    "rules": [
+      {
+        "protocol": "bittorrent",
+        "outbound": "DIRECT"
+      },
+      {
+        "port": [1337, 6969],
+        "outbound": "DIRECT"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "DIRECT"
+      },
+      {
+        "domain_suffix": [
+          "images-eds-ssl.xboxlive.com", "images-eds.xboxlive.com",
+          "store-images.s-microsoft.com", "store-images.microsoft.com",
+          "catalog.gamepass.com", "s7mbrstream.scene7.com"
+        ],
+        "outbound": "PROXY_GROUP"
+      },
+      {
+        "domain_suffix": [
+          "xboxlive.com", "xboxlive.cn",
+          "delivery.mp.microsoft.com",
+          "5.xb.delivery.microsoft.com",
+          "assets1.xboxlive.com.edgesuite.net",
+          "cl-glcb907925.gcdn.co",
+          "cl-glcb907925.globalcdn.co",
+          "fg.microsoft.map.fastly.net",
+          "windowsupdate.com", "update.microsoft.com", "officecdn.microsoft.com",
+          "1drv.com", "1drv.ms", "livefilestore.com", "storage.live.com",
+          "sharepoint.com", "sharepointonline.com", "spoprod-a.akamaihd.net", "svc.ms",
+          "icloud.com", "icloud.com.cn", "icloud-content.com", "apple-cloudkit.com",
+          "cdn-apple.com", "mzstatic.com", "appldnld.apple.com", "aaplimg.com"
+        ],
+        "outbound": "DIRECT"
+      },
+      {
+        "source_ip_cidr": ["192.168.1.80/32"],
+        "domain_suffix": [
+          "youtube.com", "googlevideo.com", "ytimg.com", "youtu.be", "yt.be",
+          "ggpht.com", "youtube-nocookie.com", "withyoutube.com",
+          "google.com", "googleapis.com", "gstatic.com", "googleusercontent.com",
+          "netflix.com", "netflix.net", "nflxvideo.net", "nflximg.net",
+          "nflximg.com", "nflxext.com", "nflxso.net", "fast.com",
+          "disneyplus.com", "disney-plus.net", "dssott.com", "bamgrid.com",
+          "twitch.tv", "ttvnw.net", "jtvnw.net", "twitchcdn.net",
+          "spotify.com", "scdn.co", "spotifycdn.com",
+          "primevideo.com", "aiv-cdn.net", "aiv-delivery.net", "pv-cdn.net",
+          "hbomax.com", "max.com", "crunchyroll.com", "vrv.co",
+          "plex.tv", "plex.direct", "vimeo.com", "vimeocdn.com",
+          "images-eds-ssl.xboxlive.com", "images-eds.xboxlive.com",
+          "store-images.s-microsoft.com", "store-images.microsoft.com",
+          "catalog.gamepass.com", "s7mbrstream.scene7.com"
+        ],
+        "outbound": "PROXY_GROUP"
+      },
+      {
+        "source_ip_cidr": ["192.168.1.80/32"],
+        "ip_cidr": ["198.18.0.0/15"],
+        "outbound": "PROXY_GROUP"
+      },
+      {
+        "source_ip_cidr": ["192.168.1.80/32"],
+        "outbound": "DIRECT"
+      }
+    ]
+  }
+}
