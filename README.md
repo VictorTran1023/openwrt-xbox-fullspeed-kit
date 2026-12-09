@@ -65,6 +65,15 @@
 
 ## 🗺️ 二、核心架构与数据流图
 
+<img src="assets/comic-http302.jpg" alt="一图看懂：HTTP 302 如何让 Xbox 下载跑满宽带" width="100%" />
+
+<br />
+<br />
+
+<img src="assets/comic-smart-routing.jpg" alt="一图看懂：大货车直连 · 小包裹走代理（精准分流）" width="100%" />
+
+> 以上两张漫画简笔画概括核心原理；如需查看完整端口、DNS 与防火墙链路，可对照下方专业架构图：
+
 ```mermaid
 flowchart TD
     Xbox["🎮 Xbox 主机 / PC 微软商店"] --> DNS["🧭 路由器 DNS (sing-box Mix + SmartDNS :6053)"]
@@ -106,6 +115,11 @@ flowchart TD
 
 ### 相比传统 OpenWrt 教程的 5 点关键改进
 
+<img src="assets/comic-vip-port80.jpg" alt="一图看懂：为什么不用改路由器 80 端口？（独立 .254 侧门）" width="100%" />
+
+<br />
+<br />
+
 | 对比项 | 传统 Lighttpd / Nginx 教程 | 本套件方案 |
 | --- | --- | --- |
 | **管理后台端口** | 必须把 LuCI (`uhttpd`) 从 `80` 改到 `8080` 再反代 | **零改动！** 在 `@lan` 新建 `.254/32` 独立 VIP + `nftables` 仅转发 `VIP:80 -> :8088`，`http://<路由器IP>` 保持原 80 端口 |
@@ -142,7 +156,42 @@ flowchart TD
 | **场景 3：透明代理 + 全链路优化（推荐）** | `install.sh` + 完整 `sing-box` / `Clash` 模板 | 在场景 2 基础上解决手机 App / 主机登录半直连分裂、`rta` 超时与主页卡片加载异常 |
 | **场景 4：无软路由，仅优化手机 / PC Xbox App** | 导入 `examples/domains/` 或 `examples/clash-mihomo/` | 无需手机开全局代理，即可稳定登录、加载商店与实时状态 |
 
-### 1. 一键安装（路由器 SSH 下执行）
+### 1. 🤖 让 AI Agent 帮你自动适配并部署（推荐，新手友好）
+
+<img src="assets/comic-ai-agent.jpg" alt="一图看懂：AI Agent 安全部署 4 步曲" width="100%" />
+
+<br />
+
+如果你正在使用 **Claude Code、Codex、Cursor、Antigravity、Gemini CLI、OpenCode** 等支持终端 / SSH 的 AI Agent，可以不用自己手改网段和 JSON/YAML 规则——仓库已内置面向 Agent 的操作护栏 [`AGENTS.md`](AGENTS.md)，直接把下面的提示词复制发给你的 Agent 即可（把 `<ssh root@192.168.1.1>` 和 `<192.168.1.80>` 换成你自己的地址）：
+
+```text
+请帮我按开源项目 https://github.com/VictorTran1023/openwrt-xbox-fullspeed-kit 部署 Xbox 满速下载与分流优化，目标路由器为 <ssh root@192.168.1.1>（我的 Xbox 局域网 IP 为 <192.168.1.80>，如尚未固定请先帮我查 DHCP 列表）。
+
+请先阅读仓库中的 README.md 与 AGENTS.md，并严格按以下 4 步执行：
+1. 【只读体检】先只读检查我路由器的实际环境：OpenWrt 版本与包管理器（apk/opkg）、LAN 网段与 DHCP 池（确认 VIP 不冲突）、DNS 架构（SmartDNS/dnsmasq）、代理内核（ShellCrash/sing-box、OpenClash/Nikki/Mihomo、HomeProxy 或纯直连）、可用内存/闪存以及是否装有网易 UU 插件。
+2. 【先出方案再动手】根据体检结果，列出针对我这台路由器的具体改动文件、规则插入顺序、注意事项和回滚命令，等我确认后再执行任何写入或重启操作。
+3. 【安全部署】修改任何文件前先做 .bak 备份；保留我原有的代理节点、订阅链接和现有分流规则，严禁泄露私密信息；所有 JSON/YAML 配置校验语法无误后再重启对应服务。
+4. 【自动验收】部署完成后自动验证：四通道 HTTP 302 跳转、LuCI 80 端口正常、封面/登录域分流符合预期、游戏下载域不走代理（0 流量损耗）以及防火墙/守护进程状态，并输出验收结果与一键回滚命令。
+```
+
+<details>
+<summary><b>📱 仅使用手机 / PC 本地代理客户端（无 OpenWrt 路由器）？点此展开专用提示词</b></summary>
+
+<br />
+
+```text
+请参考 https://github.com/VictorTran1023/openwrt-xbox-fullspeed-kit 仓库中的 examples/domains/ 与 examples/clash-mihomo/，帮我优化本地代理客户端（如 Clash Verge / Mihomo / v2rayN / Shadowrocket / Surge）的 Xbox 分流规则：
+1. 先读取我当前的配置文件结构与代理策略组名（不要改动我的订阅和节点信息）；
+2. 将游戏下载大流量域名保持直连，将封面/目录/登录鉴权及移动端轻量接口放到 xboxlive.com 直连规则之前走代理；
+3. 先给我看修改差异（diff）和回滚方式，我确认后再写入并验证配置语法。
+```
+
+</details>
+
+> [!TIP]
+> **安全提示**：让 AI Agent 操作主路由前，请务必确认它**先执行只读体检并向你展示方案**，再授权写入；本仓库的所有脚本与模板均已开源，Agent 改前自动备份，随时可一键还原。
+
+### 2. 手动一键安装（路由器 SSH 下执行）
 
 ```sh
 # 下载一键安装脚本
@@ -192,7 +241,7 @@ address=/fg.microsoft.map.fastly.net/192.168.1.254
 
 </details>
 
-### 2. 配置透明代理分流（支持 `sing-box` / `Clash` / 全客户端通用清单）
+### 3. 手动配置透明代理分流（支持 `sing-box` / `Clash` / 全客户端通用清单）
 
 仓库已按不同代理内核提供开箱即用的脱敏模板与纯域名清单：
 
@@ -212,7 +261,7 @@ address=/fg.microsoft.map.fastly.net/192.168.1.254
 > 2. 建议**关闭公网 IPv6**（或仅对 Xbox 的 MAC 屏蔽 IPv6），防止设备优先走 IPv6 绕过 IPv4 DNS 与 `302` 劫持。
 > 3. **不希望主机登录依赖代理节点？** 在模板中删掉 `192.168.1.80/32` 里的登录鉴权域，只保留 6 个封面/目录域即可。
 
-### 3. 验收测试（在局域网 PC 上执行）
+### 4. 验收测试（在局域网 PC 上执行）
 
 ```sh
 # 1) 验证 4 通道 HTTP 302 跳转（应返回 HTTP/1.1 302 Found 且 Location 指向对应 .cn）
@@ -232,7 +281,7 @@ nslookup images-eds-ssl.xboxlive.com 192.168.1.1
 - 若队列里已有正在下载的游戏，先点 **「暂停」等 5 秒再点「继续」**；
 - 若「完整的媒体柜」仍显示旧蓝框缓存，在 **设置 → 常规 → 网络设置** 中点一次 **「离线 → 上线」**（或重启主机）即可刷新全部封面。
 
-### 4. 日常运维与一键卸载
+### 5. 日常运维与一键卸载
 
 ```sh
 xbox-mode status    # 查看当前下载模式
@@ -393,11 +442,16 @@ xbox-mode cn       # 下完后 1 秒切回国内满速
 ```text
 openwrt-xbox-fullspeed-kit/
 ├── README.md                                        # 视觉化项目说明与原理文档
+├── AGENTS.md                                        # AI Agent 安全部署与工程护栏指南
 ├── LICENSE                                          # MIT 开源协议
 ├── install.sh                                       # 通用参数化一键安装/卸载脚本 (apk & opkg)
 ├── assets/
 │   ├── banner.svg                                   # 定制暗色矢量 Hero 头图
-│   └── benchmark-compare.svg                        # 开启前/后实测对比与四通道 302 终端自检图
+│   ├── benchmark-compare.svg                        # 开启前/后实测对比与四通道 302 终端自检图
+│   ├── comic-http302.jpg                            # 漫画简笔画：HTTP 302 满速下载原理
+│   ├── comic-smart-routing.jpg                      # 漫画简笔画：大货车直连 · 小包裹走代理
+│   ├── comic-vip-port80.jpg                         # 漫画简笔画：独立 .254 侧门零改 80 端口
+│   └── comic-ai-agent.jpg                           # 漫画简笔画：AI Agent 安全部署 4 步曲
 ├── scripts/
 │   ├── xbox-mode                                    # cn / global / status 一键模式切换脚本
 │   └── xbox-bypass-daemon.sh                        # nftables VIP 自愈 + 代理旁路 + UU 联动守护

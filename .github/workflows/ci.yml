@@ -22,6 +22,8 @@ jobs:
           for root, dirs, files in os.walk('.'):
               dirs[:] = [d for d in dirs if d != '.git']
               for fn in files:
+                  if fn.lower().endswith(('.jpg', '.jpeg', '.png', '.webp', '.gif', '.ico')):
+                      continue
                   path = os.path.join(root, fn)
                   with open(path, 'rb') as f:
                       if b'\r' in f.read():

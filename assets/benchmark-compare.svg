@@ -42,7 +42,7 @@
 
       <circle cx="58" cy="194" r="4" fill="#ef4444"/>
       <text x="72" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#e2e8f0">
-        <tspan font-weight="700" fill="#fca5a5">一刀切全直连：</tspan>媒体库封面 TLS 握手超时，满屏蓝框裂图
+        <tspan font-weight="700" fill="#fca5a5">一刀切全直连：</tspan>封面蓝框裂图，登录鉴权分裂 / 实时接口超时
       </text>
 
       <circle cx="58" cy="230" r="4" fill="#ef4444"/>
@@ -75,7 +75,7 @@
 
       <circle cx="644" cy="194" r="4" fill="#22c55e"/>
       <text x="658" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#e2e8f0">
-        <tspan font-weight="700" fill="#86efac">6 域名精准 FakeIP：</tspan>商店宣传片与媒体库封面 1.1s 全彩秒刷
+        <tspan font-weight="700" fill="#86efac">封面/鉴权精准 FakeIP：</tspan>商店封面 1.1s 秒刷，手机/主机登录零分裂
       </text>
 
       <circle cx="644" cy="230" r="4" fill="#22c55e"/>

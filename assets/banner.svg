@@ -88,10 +88,10 @@
     </text>
 
     <!-- Subtitle (Chinese) -->
-    <text x="214" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="600" fill="#e2e8f0">透明代理环境下的 Xbox 满速下载与零冲突分流套件</text>
+    <text x="214" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="600" fill="#e2e8f0">OpenWrt 与多端代理环境下的 Xbox 满速下载与全链路分流套件</text>
 
     <!-- Tagline -->
-    <text x="214" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#94a3b8">独立内网 VIP 零改 LuCI :80  ·  对齐源码四通道 HTTP 302 回国服 CDN  ·  媒体库封面防蓝框  ·  256MB 路由稳跑</text>
+    <text x="214" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#94a3b8">独立内网 VIP 零改 LuCI :80  ·  四通道 HTTP 302 满速下载  ·  登录鉴权/封面零分裂  ·  sing-box &amp; Mihomo 通用</text>
 
     <!-- Right Mini Throughput Telemetry Card -->
     <g>
@@ -130,7 +130,7 @@
     <g>
       <rect x="332" y="250" width="256" height="96" rx="12" fill="#0d1822" fill-opacity="0.92" stroke="#163b4d" stroke-width="1"/>
       <rect x="332" y="250" width="256" height="4" rx="2" fill="#00b5e2"/>
-      <text x="354" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#67e8f9">代理订阅流量消耗</text>
+      <text x="354" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#67e8f9">游戏下载代理流量消耗</text>
       <text x="354" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="800" fill="#ffffff">0 Bytes</text>
       <text x="354" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94a3b8">nftables 内核层直通旁路</text>
     </g>
@@ -141,7 +141,7 @@
       <rect x="612" y="250" width="256" height="4" rx="2" fill="#38bdf8"/>
       <text x="634" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#7dd3fc">游戏库与商店封面</text>
       <text x="634" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="800" fill="#ffffff">1.1s 全彩秒刷</text>
-      <text x="634" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94a3b8">6 域名精准分流告别蓝框</text>
+      <text x="634" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94a3b8">封面 + 登录鉴权精准分层分流</text>
     </g>
 
     <!-- Card 4: Tiny Memory -->
