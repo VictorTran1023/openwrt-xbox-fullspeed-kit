@@ -1,0 +1,32 @@
+# Xbox & Microsoft Account Core Auth / Store / Service Domains (PROXY)
+# 适用范围：Xbox 主机 + 手机 Xbox App + PC 客户端通用（建议置于 xboxlive.com 直连规则之前）
+# 流量特征：仅包含小体量封面、目录、登录认证与主页接口（KB~数 MB 级），不含任何游戏安装包下载流量。
+
+# --- A. 商店封面 / 游戏目录 / 预告片 (6 个，基础必选) ---
+images-eds-ssl.xboxlive.com
+images-eds.xboxlive.com
+store-images.s-microsoft.com
+store-images.microsoft.com
+catalog.gamepass.com
+s7mbrstream.scene7.com
+
+# --- B. 核心登录鉴权 / 微软账号 / Xbox 主页服务 (16 个，解决半直连分裂与登录超时) ---
+# Xbox 认证与账号接口 (避免与微软登录页出口 IP 分裂及国内直连 TLS 慢握手)
+sisu.xboxlive.com
+auth.xboxlive.com
+accounts.xboxlive.com
+xgrant.xboxlive.com
+title.mgt.xboxlive.com
+# Xbox 网页与主机/App 主页服务
+xbox.com
+xboxservices.com
+# 微软账号登录页、设备风控与登录静态资源 CDN
+login.live.com
+account.live.com
+fpt.live.com
+df.cfp.microsoft.com
+msauth.net
+msftauth.net
+acctcdnmsftuswe2.azureedge.net
+lgincdnmsftuswe2.azureedge.net
+arkoselabs.com

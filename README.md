@@ -16,10 +16,10 @@
 [![Proxy Traffic](https://img.shields.io/badge/Proxy%20Traffic-0%20Bytes-16a34a?style=flat-square)](#compare)
 [![GitHub Stars](https://img.shields.io/github/stars/VictorTran1023/openwrt-xbox-fullspeed-kit?style=flat-square&color=f59e0b&logo=github&label=Stars)](https://github.com/VictorTran1023/openwrt-xbox-fullspeed-kit/stargazers)
 
-<h3>OpenWrt 透明代理环境下的 Xbox 满速下载与零冲突分流套件</h3>
+<h3>OpenWrt 与多端代理环境下的 Xbox 满速下载与全链路分流套件</h3>
 
 <p>
-  <sub>零改 LuCI 80 端口 · 对齐 <code>skydevil88/XboxDownload</code> 源码的四通道 <code>HTTP 302</code> 回国服 CDN · 游戏库封面秒刷 · 256MB 小内存稳跑</sub>
+  <sub>零改 LuCI 80 端口 · 四通道 <code>HTTP 302</code> 回国服 CDN · 登录鉴权零分裂 · 游戏库封面秒刷 · 256MB 小内存稳跑</sub>
 </p>
 
 <p>
@@ -36,7 +36,7 @@
 
 ---
 
-本项目开源了一套在 **OpenWrt（`nftables` / `fw4`）** 路由器上实现 **Xbox（及 PC 微软商店 / XGP）全天候满速下载、游戏库封面全彩秒刷、海外流媒体正常观看、且代理流量零损耗** 的完整工程方案与一键脚本。
+本项目开源了一套通用化、可按需组合的 **Xbox（主机 / 手机 App / PC 微软商店 / XGP）全链路网络优化方案**：在 **OpenWrt（`nftables` / `fw4`）** 路由器上实现 **下载全天候满速且代理流量零损耗**，同时提供覆盖 **`sing-box` / `ShellCrash`、`Mihomo` / `Clash` / `OpenClash` / `Nikki` 及手机/PC 本地客户端** 的即用分流模板与通用域名清单。
 
 核心域名体系与 `HTTP 302` 跳转思路**深度参考并致敬开源项目 [skydevil88/XboxDownload](https://github.com/skydevil88/XboxDownload)（Xbox下载助手）**。欢迎同好通过 [Issues](https://github.com/VictorTran1023/openwrt-xbox-fullspeed-kit/issues) 或 [Discussions](https://github.com/VictorTran1023/openwrt-xbox-fullspeed-kit/discussions) 分享各地运营商实测反馈与新域名！
 
@@ -56,6 +56,7 @@
 | **2. 仅改 DNS / Hosts 无效** | 仅改 IP 时，Xbox 发出的 HTTP 请求头仍是 `Host: assets1.xboxlive.com`，国内 CDN 校验域名不匹配直接返回 `400 / 403` | 本地极简 `lighttpd` 返回标准 `302 Found` 与新的 `.cn` `Location`，让主机主动改用合规 `Host` 头直连下载 |
 | **3. 烧爆代理流量 + 路由 OOM** | 50～150 GB 安装包灌入透明代理会瞬间耗光订阅流量；256MB 内存机型（如 MT7981B / AX3000T）极易触发看门狗重启 | 在 `nftables` 内核层加入 `xbox_direct_bypass`：非 FakeIP 流量**零字节经过代理内核**，内存与 CPU 几乎零负担 |
 | **4. 媒体库封面一片蓝框** | 仅放行 YouTube / Netflix 走代理时，微软封面与目录服务器（如 `images-eds-ssl.xboxlive.com`）国内直连 TLS 握手超时 | 精准放行 **6 个小体量 HTTPS 封面/目录/宣传片域名**走 FakeIP 代理（单次仅几 MB），下载本体依然 **0 字节走代理** |
+| **5. 登录异常 / 实时接口超时** | 把整个 `xboxlive.com` 一刀切直连后，`login.live.com` / `msauth.net` 走代理而 `sisu` / `*.auth.xboxlive.com` / `accounts` 走直连，导致会话出口 IP 分裂、TLS 握手慢，且手机 App `rta.xboxlive.com` 直连易报 `i/o timeout` | **将“登录鉴权/主页小接口”与“游戏下载 CDN”彻底拆开**：仅把 KB～MB 级的认证与服务域纳入代理，联机/云存档/下载继续直连（可按需开启） |
 
 > [!TIP]
 > **没有装透明代理的「纯直连 OpenWrt 路由器」同样适用！** 直接运行 `install.sh` 即可独立启用四通道 `HTTP 302` 回国服满速加速，无需任何代理组件。
@@ -70,7 +71,7 @@ flowchart TD
 
     DNS -->|"13 个国际/SRV 下载域名"| VIP["📌 独立内网 VIP (.254/32)"]
     DNS -->|"国内 .cn / delivery.mp 域名"| CNIP["🌐 本地运营商 CDN IP"]
-    DNS -->|"6 个封面/目录域名 + YouTube/Netflix"| FakeIP["🔀 FakeIP (198.18.0.0/15)"]
+    DNS -->|"封面 / 目录 / 登录鉴权 (可选) + 流媒体"| FakeIP["🔀 FakeIP (198.18.0.0/15)"]
 
     VIP -->|"HTTP :80"| NFT["⚡ nftables inet xbox_redir (:80 -> :8088)"]
     VIP -->|"HTTPS :443"| RST["🛑 秒回 TCP RST (不撞 LuCI 证书)"]
@@ -81,7 +82,7 @@ flowchart TD
     CNIP -.-> Bypass
     Bypass -->|"0 字节进代理 · 跑满宽带"| ISP["🏢 本地运营商城域网 CDN"]
 
-    FakeIP -->|"HTTPS 封面 / 流媒体"| Core["🛡️ sing-box / ShellCrash 代理节点"]
+    FakeIP -->|"HTTPS 封面 / 鉴权 / 流媒体"| Core["🛡️ sing-box / ShellCrash 代理节点"]
     FakeIP -->|"境外 UDP 443/8443 (QUIC)"| QR["⏱️ quic_fast_reject 秒回 ICMP 切 TCP"]
 
     UU["⚡ 网易 UU 路由器插件 (可选)"] -.->|"检测到 ip rule lookup 163/179"| UUB["🔄 3 秒内自动全绕过代理"]
@@ -121,7 +122,9 @@ flowchart TD
 | **OpenWrt `22.03` / `23.05` / `24.10` (`fw4` / `opkg`)** | ✅ 原生支持 | `install.sh` 自动回退 `opkg` 安装 `lighttpd` + `lighttpd-mod-redirect` |
 | **纯直连 OpenWrt（无透明代理）** | ✅ 开箱即用 | 直接执行 `sh /tmp/install.sh`，无需配置 JSON 分流模板 |
 | **`ShellCrash` + `sing-box 1.12+`** | ✅ 完整联动 | 传入 `XBOX_IP` 自动开启内核旁路 + QUIC 快速拒绝 + 提供开箱即用 Mix 模板 |
-| **`HomeProxy` / `Nikki` / `OpenClash`** | 🟡 参考适配 | 可直接复用本套件的 VIP `302` 加速，并按[全量域名表](#domains)配置直连/封面分流 |
+| **`Clash` / `Mihomo` / `OpenClash` / `Nikki`** | ✅ 提供模板 | 直接导入 [xbox-rules-example.yaml](examples/clash-mihomo/xbox-rules-example.yaml)（含 `fake-ip-filter` 与分层规则），可搭配本套件 `302` 加速 |
+| **`HomeProxy` / `MosDNS` / 其他路由器方案** | 🟡 通用适配 | 直接复用 `install.sh` 的 VIP `302` 加速，并导入 [examples/domains/](examples/domains/) 纯域名清单 |
+| **手机 / PC 本地代理客户端（`v2rayN` / `Shadowrocket` / `Surge` 等）** | ✅ 通用清单 | 无需 OpenWrt 路由器也可直接引用 [examples/domains/](examples/domains/)，优化手机/PC Xbox App 登录与商店加载 |
 | **网易 UU 路由器插件共存** | ✅ 自动避让 | 守护进程每 3 秒检测 `ip rule lookup 163/179`，开启加速自动绕过代理，关闭自动恢复 |
 | **Xbox Series X\|S / Xbox One / PC XGP** | ✅ 全部支持 | 路由器端统一生效，主机/PC 端 IP 与 DNS 保持「自动」即可 |
 | **256MB RAM / 128MB Flash 小内存机型** | ✅ 轻量稳跑 | `lighttpd` 仅占 **~0.4 MB 闪存** 与 **< 1 MB 内存** |
@@ -129,6 +132,15 @@ flowchart TD
 <a id="quickstart"></a>
 
 ## 🚀 四、30 秒快速开始
+
+### 按需组合：4 种常见使用场景对照
+
+| 你的使用场景 | 需要部署的组件 | 核心效果 |
+| --- | --- | --- |
+| **场景 1：纯直连 OpenWrt 路由器（无代理）** | 仅运行 `install.sh` | 四通道 `HTTP 302` 回国服 CDN，外服商店也能跑满宽带 |
+| **场景 2：透明代理 + 极简稳妥（主机登录全直连）** | `install.sh` + 仅放行 **6 个封面/目录域** | 零节点依赖、满速下载 + 媒体库封面秒刷 |
+| **场景 3：透明代理 + 全链路优化（推荐）** | `install.sh` + 完整 `sing-box` / `Clash` 模板 | 在场景 2 基础上解决手机 App / 主机登录半直连分裂、`rta` 超时与主页卡片加载异常 |
+| **场景 4：无软路由，仅优化手机 / PC Xbox App** | 导入 `examples/domains/` 或 `examples/clash-mihomo/` | 无需手机开全局代理，即可稳定登录、加载商店与实时状态 |
 
 ### 1. 一键安装（路由器 SSH 下执行）
 
@@ -180,20 +192,25 @@ address=/fg.microsoft.map.fastly.net/192.168.1.254
 
 </details>
 
-### 2. 配置透明代理分流（如使用 `ShellCrash` / `sing-box`）
+### 2. 配置透明代理分流（支持 `sing-box` / `Clash` / 全客户端通用清单）
 
-直接参考 `examples/singbox-shellcrash/` 中的两份已脱敏模板（同时附带 Apple / iCloud、OneDrive 大文件与 BT 直连规则）：
+仓库已按不同代理内核提供开箱即用的脱敏模板与纯域名清单：
 
-- 📄 [dns.xbox-example.json](examples/singbox-shellcrash/dns.xbox-example.json)
-- 📄 [route.xbox-example.json](examples/singbox-shellcrash/route.xbox-example.json)
-
-使用前只需替换 **2 处占位符**：
-1. 将 `192.168.1.80/32` 替换为你 Xbox 的 DHCP 静态绑定 IP；
-2. 将 `PROXY_GROUP` 替换为你配置中的代理策略组名（如 `🚀 节点选择`）。
+- **`ShellCrash` / `sing-box 1.12+`**：
+  - 📄 [dns.xbox-example.json](examples/singbox-shellcrash/dns.xbox-example.json)（含 `HTTPS/SVCB` 拦截、Xbox 主机与手机/PC 分层 FakeIP 规则）
+  - 📄 [route.xbox-example.json](examples/singbox-shellcrash/route.xbox-example.json)（登录/服务走代理，下载本体/Apple/OneDrive/BT 全直连）
+  - 使用前只需替换 **2 处占位符**：将 `192.168.1.80/32` 替换为你 Xbox 的 DHCP 静态绑定 IP，将 `PROXY_GROUP` 替换为你的代理策略组名。
+- **`Clash` / `Mihomo` / `OpenClash` / `Nikki` / `Stash`**：
+  - 📄 [xbox-rules-example.yaml](examples/clash-mihomo/xbox-rules-example.yaml)（自带 `fake-ip-filter` 防误劫持与 4 段清晰分层规则，替换 `PROXY_GROUP` 即可）
+- **通用纯域名清单（`HomeProxy` / `v2rayN` / `Shadowrocket` / `Surge` / `MosDNS` 等）**：
+  - 📄 [xbox-download-direct.list](examples/domains/xbox-download-direct.list)（下载大流量强制直连列表）
+  - 📄 [xbox-auth-and-services-proxy.list](examples/domains/xbox-auth-and-services-proxy.list)（封面 + 登录鉴权 + 主页核心服务，主机与手机/PC 通用）
+  - 📄 [xbox-mobile-app-extra-proxy.list](examples/domains/xbox-mobile-app-extra-proxy.list)（手机/PC Xbox App 额外轻量接口，含 `rta.xboxlive.com`）
 
 > [!IMPORTANT]
-> 1. `dns.json` 中**必须保留 `"independent_cache": true`**，避免 `sing-box` 跨设备 DNS 缓存污染（否则 PC 和 Xbox 查询同一域名时可能互相串走 FakeIP 或直连 IP）。
-> 2. 建议**关闭公网 IPv6**（或仅对 Xbox 的 MAC 屏蔽 IPv6），防止 Xbox 优先走 IPv6 绕过 IPv4 DNS 与 `302` 劫持。
+> 1. `sing-box` 的 `dns.json` 中**必须保留 `"independent_cache": true`**，避免跨设备 DNS 缓存污染（否则手机/PC 与 Xbox 主机查询同一域名时可能互相串走 FakeIP 或直连 IP）。
+> 2. 建议**关闭公网 IPv6**（或仅对 Xbox 的 MAC 屏蔽 IPv6），防止设备优先走 IPv6 绕过 IPv4 DNS 与 `302` 劫持。
+> 3. **不希望主机登录依赖代理节点？** 在模板中删掉 `192.168.1.80/32` 里的登录鉴权域，只保留 6 个封面/目录域即可。
 
 ### 3. 验收测试（在局域网 PC 上执行）
 
@@ -255,7 +272,7 @@ sh /tmp/install.sh --uninstall
   - `tlu.dl.delivery.mp.microsoft.com`
   - `1d.tlu.dl.delivery.mp.microsoft.com` *（在 `sing-box` 中写 `domain_suffix: "delivery.mp.microsoft.com"` 可一次覆盖所有数字分片前缀）*
 
-### 4. 建议放行走代理的小体积封面 / 目录 / 宣传片域名（6 个）
+### 4. 商店封面 / 目录 / 宣传片域名（基础必选走代理，6 个）
 
 | 域名 | 用途 | 流量体量 |
 | --- | --- | :---: |
@@ -263,6 +280,44 @@ sh /tmp/install.sh --uninstall
 | `store-images.s-microsoft.com` / `store-images.microsoft.com` | 商店与 XGP 封面图 | 极小（仅图片） |
 | `catalog.gamepass.com` | Game Pass 目录接口 | 极小（JSON） |
 | `s7mbrstream.scene7.com` | 商店详情页游戏宣传片 | 较小（按需） |
+
+### 5. 登录鉴权与主页 / 移动端服务域名（推荐走代理，均不含下载流量）
+
+> 以下域名经实测抓包验证（手机 Xbox App 退出重登 + Xbox 主机清除备用 MAC 冷启动），**必须在分流规则中排在 `xboxlive.com -> DIRECT` 之前**，避免登录会话出口 IP 分裂与直连超时。
+
+#### 5.1 核心登录鉴权与主页服务（16 个，主机 + 手机/PC 通用）
+
+| 分类 | 域名（`domain_suffix`） | 说明 |
+| --- | --- | --- |
+| **Xbox 登录与鉴权** | `sisu.xboxlive.com`、`auth.xboxlive.com`、`accounts.xboxlive.com`、`xgrant.xboxlive.com`、`title.mgt.xboxlive.com` | 覆盖 `device`/`title`/`user`/`xsts.auth.xboxlive.com`，保证 Xbox 令牌签发与微软登录同出口 |
+| **Xbox 主页与后台服务** | `xbox.com`、`xboxservices.com` | 覆盖主机与 App 主页卡片、服务配置及实验特性接口（`plaid`/`aqua`/`silver`/`bronze`/`cms-assets` 等） |
+| **微软账号登录与风控 CDN** | `login.live.com`、`account.live.com`、`fpt.live.com`、`df.cfp.microsoft.com`、`msauth.net`、`msftauth.net`、`acctcdnmsftuswe2.azureedge.net`、`lgincdnmsftuswe2.azureedge.net`、`arkoselabs.com` | 显式锁定微软统一登录页、设备风控、人机验证与前端静态资源，免除二次 IP 判定延迟 |
+
+#### 5.2 手机 / PC Xbox App 额外轻量接口（15 个，建议仅用于非主机设备）
+
+- **实时活动推送（解决直连 `i/o timeout`）**：`rta.xboxlive.com`
+- **个人资料 / 好友 / 消息 / 通知 / 串流入口**：`profile.xboxlive.com`、`privacy.xboxlive.com`、`peoplehub.xboxlive.com`、`titlehub.xboxlive.com`、`userpresence.xboxlive.com`、`usertitles.xboxlive.com`、`xblmessaging.xboxlive.com`、`chat.xboxlive.com`、`notificationinbox.xboxlive.com`、`notify.xboxlive.com`、`avty.xboxlive.com`、`mediahub.xboxlive.com`、`contentbuilder.xboxlive.com`、`streaming.xboxlive.com`
+
+<details>
+<summary><b>🔍 附：Xbox 主机冷启动（清备用 MAC → 登录 → 主菜单）64 域实测分层参考</b></summary>
+
+<br />
+
+在应用上述分层规则且未开启第三方主机加速器的状态下，实测 Xbox 主机从清除备用 MAC 重启到登录进入主菜单共请求 **64 个唯一域名（0 报错）**：
+
+- **走代理（16 个，登录鉴权 + 主页卡片 + 封面）**：
+  - 设备与账号鉴权：`device.auth.xboxlive.com`、`title.mgt.xboxlive.com`、`title.auth.xboxlive.com`、`login.live.com`、`user.auth.xboxlive.com`、`xsts.auth.xboxlive.com`、`xgrant.xboxlive.com`、`accounts.xboxlive.com`
+  - 主页服务与商店：`plaid.xboxservices.com`、`aqua.xboxservices.com`、`silver.xboxservices.com`、`contentaccess.exp.xboxservices.com`、`cms-assets.xboxservices.com`、`catalog.gamepass.com`、`images-eds-ssl.xboxlive.com`、`store-images.s-microsoft.com`
+- **保持直连（48 个，NAT / 联机 / 云存档 / 远程游玩 / 证书 / 更新）**：
+  - **NAT 与连通检测**：`xbox.ipv6.microsoft.com`、`www.msftconnecttest.com`
+  - **联机匹配 / 云存档 / 成就**：`sessiondirectory.xboxlive.com`、`titlestorage.xboxlive.com`、`achievements.xboxlive.com`
+  - **主机远程游玩（Remote Play）**：`streaming.xboxlive.com`、`xccs.xboxlive.com`
+  - **证书校验**：`xkms.xboxlive.com`、`cert.mgt.xboxlive.com`、`ocsp.digicert.com`、`oneocsp.microsoft.com`、`status.geotrust.com`、`ctldl.windowsupdate.com`
+  - **系统更新、数字授权与配件**：`update.xboxlive.com`、`tas02.sls.update.microsoft.com`、`tas02.cwsapp.update.microsoft.com`、`licensing.mp.microsoft.com`、`displaycatalog.mp.microsoft.com`、`collections.mp.microsoft.com`、`xbaccessories-bhf7bsbfgxdpbrg4.b02.azurefd.net`
+  - **好友/消息/通知/遥测与杂项**：`peoplehub`、`titlehub`、`profile`、`privacy`、`userpresence`、`usertitles`、`userstats`、`xblmessaging`、`clubhub`、`comments`、`eplists`、`avty`、`mediahub`、`rta`、`notify`、`notifier`、`xnotify`、`notificationinbox`、`xflight`（均为 `.xboxlive.com`），以及 `client.wns.windows.com`、`settings-win.data.microsoft.com`、`v10/v20.events.data.microsoft.com`、`arc.msn.com`、`res.public.onecdn.static.microsoft`、`continuum.dds.microsoft.com`、`activity.windows.com`
+  - *(注：主机开机还会查询一次 `discord.com`；如平时不在主机上使用 Discord 语音保持直连即可，有语音需求再将其加入主机白名单。)*
+
+</details>
 
 <a id="faq"></a>
 
@@ -309,6 +364,25 @@ xbox-mode cn       # 下完后 1 秒切回国内满速
 
 </details>
 
+<details>
+<summary><b>Q5：开启登录鉴权走代理后，节点怎么选？节点故障时主机怎么办？</b></summary>
+
+<br />
+
+1. **建议固定单地区稳定节点**：把 `PROXY_GROUP` 手动选定在单一低延迟稳定节点（而非频繁跨国自动测速切换），避免微软认证体系因短时间内登录 IP 跨国家跳变而触发安全校验。
+2. **节点故障应急**：若仅希望“满速下载 + 封面秒刷”且不让主机开机登录依赖代理，可将模板中 `192.168.1.80/32` 下的登录域删掉（只留 6 个封面域）；若保留全套规则但节点临时故障，在路由面板切至可用节点或临时开启网易 UU 路由器插件即可绕过。
+
+</details>
+
+<details>
+<summary><b>Q6：为什么 Xbox 主机与手机/PC App 的代理域名要分层？</b></summary>
+
+<br />
+
+主机端涉及 **NAT / Teredo 检测（`xbox.ipv6.microsoft.com`）、联机匹配（`sessiondirectory.xboxlive.com`）、游戏授权（`licensing.mp.microsoft.com`）与远程游玩串流（`streaming.xboxlive.com`、`xccs.xboxlive.com`）**，这些接口放在国内直连或交给游戏加速器处理最稳定；而手机/PC 端没有主机远程游玩与主机 NAT 问题，额外将 `rta.xboxlive.com` 等轻量接口放进代理反而能消除直连超时。
+
+</details>
+
 > [!NOTE]
 > 如果你发现了新的下载域名或当地运营商 `.cn` CDN 漂移现象，欢迎直接使用 [**📡 新域名 / CDN 漂移反馈模板**](https://github.com/VictorTran1023/openwrt-xbox-fullspeed-kit/issues/new?template=cdn_domain_report.yml) 提交给我们！
 
@@ -330,6 +404,12 @@ openwrt-xbox-fullspeed-kit/
 ├── examples/
 │   ├── lighttpd-xbox.conf                           # 对齐 XboxDownload 源码的四通道 302 规则模板
 │   ├── smartdns-xbox.conf                           # SmartDNS custom.conf 规则模板
+│   ├── clash-mihomo/
+│   │   └── xbox-rules-example.yaml                  # Clash / Mihomo / OpenClash / Nikki 分流模板
+│   ├── domains/
+│   │   ├── xbox-download-direct.list                # 下载大流量强制直连清单 (客户端通用)
+│   │   ├── xbox-auth-and-services-proxy.list        # 封面 + 核心登录鉴权 + 主页服务代理清单
+│   │   └── xbox-mobile-app-extra-proxy.list         # 手机/PC Xbox App 额外轻量接口清单
 │   └── singbox-shellcrash/
 │       ├── dns.xbox-example.json                    # sing-box / ShellCrash Mix DNS 模板
 │       └── route.xbox-example.json                  # sing-box / ShellCrash 路由分流模板

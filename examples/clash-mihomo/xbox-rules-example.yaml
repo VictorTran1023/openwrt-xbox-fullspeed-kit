@@ -1,0 +1,100 @@
+# ==============================================================================
+# Xbox 满速下载与登录/封面/流媒体零冲突分流参考模板
+# 适用客户端：Clash / Mihomo (Clash.Meta) / OpenClash / Nikki / Verge / Stash 等
+# 使用前替换：
+#   1. 将 PROXY_GROUP 替换为你配置中的代理策略组名（建议固定单一低延迟节点，避免出口地区频繁跳变）
+#   2. 若同时用于路由器全局分流，建议在路由/防火墙端对 Xbox 主机静态 IP (如 192.168.1.80)
+#      保留非 FakeIP 直通旁路（配合本项目 install.sh 自动配置）
+# ==============================================================================
+
+dns:
+  fake-ip-filter:
+    # 强制下载本体、SRV 调度与主机连通性检测不走 FakeIP，确保 HTTP 302 与 NAT 检测正常
+    - "+.xboxlive.cn"
+    - "assets1.xboxlive.com"
+    - "assets2.xboxlive.com"
+    - "d1.xboxlive.com"
+    - "d2.xboxlive.com"
+    - "xvcf1.xboxlive.com"
+    - "xvcf2.xboxlive.com"
+    - "dlassets.xboxlive.com"
+    - "dlassets2.xboxlive.com"
+    - "dlassets-ssl.xboxlive.com"
+    - "assets-srvs.xboxlive.com"
+    - "assets-srvs-net.trafficmanager.net"
+    - "assets-srvs-apac.delivery.microsoft.com"
+    - "assets-srvs-na.delivery.microsoft.com"
+    - "5.xb.delivery.microsoft.com"
+    - "assets1.xboxlive.com.edgesuite.net"
+    - "cl-glcb907925.gcdn.co"
+    - "cl-glcb907925.globalcdn.co"
+    - "fg.microsoft.map.fastly.net"
+    - "+.delivery.mp.microsoft.com"
+    - "xbox.ipv6.microsoft.com"
+    - "www.msftconnecttest.com"
+    - "msftconnecttest.com"
+
+rules:
+  # ----------------------------------------------------------------------------
+  # 1. [必选] 商店封面 / 游戏目录 / 预告片 (主机 + 手机/PC 通用，单次仅几 MB)
+  #    必须排在 DOMAIN-SUFFIX,xboxlive.com,DIRECT 之前
+  # ----------------------------------------------------------------------------
+  - DOMAIN-SUFFIX,images-eds-ssl.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,images-eds.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,store-images.s-microsoft.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,store-images.microsoft.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,catalog.gamepass.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,s7mbrstream.scene7.com,PROXY_GROUP
+
+  # ----------------------------------------------------------------------------
+  # 2. [推荐] 登录鉴权 / 微软账号 / Xbox 主页服务 (主机 + 手机/PC 通用)
+  #    解决 login.live.com 走代理而 sisu / *.auth.xboxlive.com 走直连导致的会话分裂与慢握手
+  # ----------------------------------------------------------------------------
+  - DOMAIN-SUFFIX,sisu.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,auth.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,accounts.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,xgrant.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,title.mgt.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,xbox.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,xboxservices.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,login.live.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,account.live.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,fpt.live.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,df.cfp.microsoft.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,msauth.net,PROXY_GROUP
+  - DOMAIN-SUFFIX,msftauth.net,PROXY_GROUP
+  - DOMAIN-SUFFIX,acctcdnmsftuswe2.azureedge.net,PROXY_GROUP
+  - DOMAIN-SUFFIX,lgincdnmsftuswe2.azureedge.net,PROXY_GROUP
+  - DOMAIN-SUFFIX,arkoselabs.com,PROXY_GROUP
+
+  # ----------------------------------------------------------------------------
+  # 3. [可选 - 仅推荐手机/PC Xbox App] 实时状态与日常轻量接口 (不含下载流量)
+  #    若本配置同时接管路由器上的 Xbox 主机，建议删除 streaming.xboxlive.com 以免影响远程游玩
+  # ----------------------------------------------------------------------------
+  - DOMAIN-SUFFIX,rta.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,profile.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,privacy.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,peoplehub.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,titlehub.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,userpresence.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,usertitles.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,xblmessaging.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,chat.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,notificationinbox.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,notify.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,avty.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,mediahub.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,contentbuilder.xboxlive.com,PROXY_GROUP
+  - DOMAIN-SUFFIX,streaming.xboxlive.com,PROXY_GROUP
+
+  # ----------------------------------------------------------------------------
+  # 4. [必选] 游戏下载大流量、SRV 调度与国服 CDN 强制直连 (0 字节走代理)
+  # ----------------------------------------------------------------------------
+  - DOMAIN-SUFFIX,xboxlive.com,DIRECT
+  - DOMAIN-SUFFIX,xboxlive.cn,DIRECT
+  - DOMAIN-SUFFIX,delivery.mp.microsoft.com,DIRECT
+  - DOMAIN-SUFFIX,5.xb.delivery.microsoft.com,DIRECT
+  - DOMAIN-SUFFIX,assets1.xboxlive.com.edgesuite.net,DIRECT
+  - DOMAIN-SUFFIX,cl-glcb907925.gcdn.co,DIRECT
+  - DOMAIN-SUFFIX,cl-glcb907925.globalcdn.co,DIRECT
+  - DOMAIN-SUFFIX,fg.microsoft.map.fastly.net,DIRECT
