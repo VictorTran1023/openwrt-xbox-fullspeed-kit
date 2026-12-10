@@ -1,9 +1,22 @@
-# Xbox Mobile / PC App Non-Download Small APIs (PROXY - Mobile & PC Only)
-# 适用范围：建议仅用于手机 Xbox App / PC 客户端（主机端请保持直连）
+# Xbox Unified Cloud Save, Achievements, Real-Time Status & PlayFab APIs (PROXY - Console + PC + Mobile)
+# 适用范围：从 v1.3.0 起，已移除 streaming.xboxlive.com（改回直连保护远程串流），
+#           本清单（25 个轻量域名）可安全统一启用在 Xbox 主机 + PC + 手机 Xbox App 三端！
 # 说明：
-#   1. 包含抓包实测直连易出现 i/o timeout 的实时活动推送域名 rta.xboxlive.com 及好友/消息/成就等轻量接口。
-#   2. 刻意与 Xbox 主机规则拆开：主机端需保持 streaming.xboxlive.com (Remote Play) 等直连，以免影响局域网串流与联机体验。
+#   1. 包含 Xbox 官方云存档核心域名 titlestorage.xboxlive.com，以及成就、战绩、PlayFab 与微软休闲游戏云端接口；
+#      避免“账号认证走代理而云存档读写走直连”导致跨平台/PC 游戏无法同步云存档。
+#   2. 包含抓包实测直连易出现 i/o timeout 的实时活动推送域名 rta.xboxlive.com 及好友/消息/通知接口。
 
+# --- 1. 云存档 / 成就 / 战绩 / 实验特性 ---
+titlestorage.xboxlive.com
+achievements.xboxlive.com
+userstats.xboxlive.com
+xflight.xboxlive.com
+presence-heartbeat.xboxlive.com
+clubhub.xboxlive.com
+comments.xboxlive.com
+eplists.xboxlive.com
+
+# --- 2. 实时活动推送与好友 / 消息 / 通知轻量接口 ---
 rta.xboxlive.com
 profile.xboxlive.com
 privacy.xboxlive.com
@@ -18,4 +31,8 @@ notify.xboxlive.com
 avty.xboxlive.com
 mediahub.xboxlive.com
 contentbuilder.xboxlive.com
-streaming.xboxlive.com
+
+# --- 3. 游戏云后端 / 微软休闲游戏 (Microsoft Casual Games / PlayFab) ---
+microsoftcasualgames.com
+microsoftcasualgames.bing.com
+playfabapi.com

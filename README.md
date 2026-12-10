@@ -56,7 +56,8 @@
 | **2. 仅改 DNS / Hosts 无效** | 仅改 IP 时，Xbox 发出的 HTTP 请求头仍是 `Host: assets1.xboxlive.com`，国内 CDN 校验域名不匹配直接返回 `400 / 403` | 本地极简 `lighttpd` 返回标准 `302 Found` 与新的 `.cn` `Location`，让主机主动改用合规 `Host` 头直连下载 |
 | **3. 烧爆代理流量 + 路由 OOM** | 50～150 GB 安装包灌入透明代理会瞬间耗光订阅流量；256MB 内存机型（如 MT7981B / AX3000T）极易触发看门狗重启 | 在 `nftables` 内核层加入 `xbox_direct_bypass`：非 FakeIP 流量**零字节经过代理内核**，内存与 CPU 几乎零负担 |
 | **4. 媒体库封面一片蓝框** | 仅放行 YouTube / Netflix 走代理时，微软封面与目录服务器（如 `images-eds-ssl.xboxlive.com`）国内直连 TLS 握手超时 | 精准放行 **6 个小体量 HTTPS 封面/目录/宣传片域名**走 FakeIP 代理（单次仅几 MB），下载本体依然 **0 字节走代理** |
-| **5. 登录异常 / 实时接口超时** | 把整个 `xboxlive.com` 一刀切直连后，`login.live.com` / `msauth.net` 走代理而 `sisu` / `*.auth.xboxlive.com` / `accounts` 走直连，导致会话出口 IP 分裂、TLS 握手慢，且手机 App `rta.xboxlive.com` 直连易报 `i/o timeout` | **将“登录鉴权/主页小接口”与“游戏下载 CDN”彻底拆开**：仅把 KB～MB 级的认证与服务域纳入代理，联机/云存档/下载继续直连（可按需开启） |
+| **5. 登录异常 / 实时接口超时** | 把整个 `xboxlive.com` 一刀切直连后，`login.live.com` / `msauth.net` 走代理而 `sisu` / `*.auth.xboxlive.com` / `accounts` 走直连，导致会话出口 IP 分裂、TLS 握手慢，且 `rta.xboxlive.com` 直连易报 `i/o timeout` | **将“登录鉴权/主页小接口”与“游戏下载 CDN”彻底拆开**：仅把 KB～MB 级的认证与服务域纳入代理，联机与下载继续直连 |
+| **6. PC 微软商店慢 / 云存档同步失败** | Windows 传递优化地理定位域（`*.do.dsp.mp.microsoft.com`）误走代理会被派发海外裸 IP 慢速下载；同时 Xbox 云存档（`titlestorage.xboxlive.com`）和 `playfabapi.com` 滞留直连或未加规则会导致出口 IP 分裂、同步失败 | 将 **`dsp.mp.microsoft.com` 与 `ipv6.microsoft.com` 锁定直连**恢复本地满速分发；同时在主机 / PC / 手机三端**统一把 `titlestorage`、`playfabapi` 及成就/社交小接口纳入代理**（保持 `streaming` 远程串流直连） |
 
 > [!TIP]
 > **没有装透明代理的「纯直连 OpenWrt 路由器」同样适用！** 直接运行 `install.sh` 即可独立启用四通道 `HTTP 302` 回国服满速加速，无需任何代理组件。
@@ -313,13 +314,13 @@ sh /tmp/install.sh --uninstall
 - `assets-srvs-apac.delivery.microsoft.com`
 - `assets-srvs-na.delivery.microsoft.com`
 
-### 3. 不做 `302`、直接走国内运营商 DNS 直连的下载域名（9 个）
+### 3. 不做 `302`、直接走国内运营商 DNS 直连的下载与调度域名（11 个）
 
 - **国服本体目标（6 个）**：`assets1.xboxlive.cn`、`assets2.xboxlive.cn`、`d1.xboxlive.cn`、`d2.xboxlive.cn`、`dlassets.xboxlive.cn`、`dlassets2.xboxlive.cn`
-- **微软商店 App / 系统组件 / 部分 PC 游戏（3 个，目录结构与 `xboxlive.cn` 不同，切勿 302）**：
-  - `dl.delivery.mp.microsoft.com`
-  - `tlu.dl.delivery.mp.microsoft.com`
-  - `1d.tlu.dl.delivery.mp.microsoft.com` *（在 `sing-box` 中写 `domain_suffix: "delivery.mp.microsoft.com"` 可一次覆盖所有数字分片前缀）*
+- **微软商店 App / 系统组件 / Windows 传递优化调度（5 个，目录结构与 `xboxlive.cn` 不同，切勿 302）**：
+  - `dl.delivery.mp.microsoft.com`、`tlu.dl.delivery.mp.microsoft.com`、`1d.tlu.dl.delivery.mp.microsoft.com` *（在 `sing-box` 中写 `domain_suffix: "delivery.mp.microsoft.com"` 可一次覆盖所有数字分片前缀与 `fe3cr.delivery.mp.microsoft.com`）*
+  - **`dsp.mp.microsoft.com`**：Windows 传递优化地理归属判定与机房调度（覆盖 `geo` / `geover` / `cp*` / `kv*` / `array*.prod.do.dsp.mp.microsoft.com`），**必须直连**，否则商店误走代理会被派发海外慢速裸 IP
+  - **`ipv6.microsoft.com`**：Teredo / NAT IPv6 探测域（覆盖 `xbox.ipv6.microsoft.com`、`win1910.ipv6.microsoft.com`），保持直连
 
 ### 4. 商店封面 / 目录 / 宣传片域名（基础必选走代理，6 个）
 
@@ -342,28 +343,33 @@ sh /tmp/install.sh --uninstall
 | **Xbox 主页与后台服务** | `xbox.com`、`xboxservices.com` | 覆盖主机与 App 主页卡片、服务配置及实验特性接口（`plaid`/`aqua`/`silver`/`bronze`/`cms-assets` 等） |
 | **微软账号登录与风控 CDN** | `login.live.com`、`account.live.com`、`fpt.live.com`、`df.cfp.microsoft.com`、`msauth.net`、`msftauth.net`、`acctcdnmsftuswe2.azureedge.net`、`lgincdnmsftuswe2.azureedge.net`、`arkoselabs.com` | 显式锁定微软统一登录页、设备风控、人机验证与前端静态资源，免除二次 IP 判定延迟 |
 
-#### 5.2 手机 / PC Xbox App 额外轻量接口（15 个，建议仅用于非主机设备）
+#### 5.2 云存档、成就战绩、实时状态与 PlayFab 游戏后端（25 个，v1.3 起主机 + PC + 手机三端统一通用）
 
-- **实时活动推送（解决直连 `i/o timeout`）**：`rta.xboxlive.com`
-- **个人资料 / 好友 / 消息 / 通知 / 串流入口**：`profile.xboxlive.com`、`privacy.xboxlive.com`、`peoplehub.xboxlive.com`、`titlehub.xboxlive.com`、`userpresence.xboxlive.com`、`usertitles.xboxlive.com`、`xblmessaging.xboxlive.com`、`chat.xboxlive.com`、`notificationinbox.xboxlive.com`、`notify.xboxlive.com`、`avty.xboxlive.com`、`mediahub.xboxlive.com`、`contentbuilder.xboxlive.com`、`streaming.xboxlive.com`
+> 已移除 `streaming.xboxlive.com`（保留直连以保护局域网远程游玩），以下轻量接口可安全统一开启在 **Xbox 主机、PC 与手机端**：
+
+- **官方云存档 / 成就 / 战绩 / 实验特性（8 个）**：`titlestorage.xboxlive.com`、`achievements.xboxlive.com`、`userstats.xboxlive.com`、`xflight.xboxlive.com`、`presence-heartbeat.xboxlive.com`、`clubhub.xboxlive.com`、`comments.xboxlive.com`、`eplists.xboxlive.com`
+- **实时活动推送与好友 / 消息 / 通知轻量接口（14 个）**：`rta.xboxlive.com`（解决直连 `i/o timeout`）、`profile.xboxlive.com`、`privacy.xboxlive.com`、`peoplehub.xboxlive.com`、`titlehub.xboxlive.com`、`userpresence.xboxlive.com`、`usertitles.xboxlive.com`、`xblmessaging.xboxlive.com`、`chat.xboxlive.com`、`notificationinbox.xboxlive.com`、`notify.xboxlive.com`、`avty.xboxlive.com`、`mediahub.xboxlive.com`、`contentbuilder.xboxlive.com`
+- **游戏云后端与微软休闲游戏（3 个）**：`microsoftcasualgames.com`、`microsoftcasualgames.bing.com`、`playfabapi.com`
 
 <details>
 <summary><b>🔍 附：Xbox 主机冷启动（清备用 MAC → 登录 → 主菜单）64 域实测分层参考</b></summary>
 
 <br />
 
-在应用上述分层规则且未开启第三方主机加速器的状态下，实测 Xbox 主机从清除备用 MAC 重启到登录进入主菜单共请求 **64 个唯一域名（0 报错）**：
+在应用核心规则且未开启第三方主机加速器的状态下，实测 Xbox 主机从清除备用 MAC 重启到登录进入主菜单共请求 **64 个唯一域名（0 报错）**；在 `v1.3` 三端统一模式中，其中的云存档/成就/社交/RTA 小接口亦同步并入代理，而 NAT、联机匹配、远程游玩与下载本体始终保持直连：
 
-- **走代理（16 个，登录鉴权 + 主页卡片 + 封面）**：
+- **登录鉴权 + 主页卡片 + 封面（16 个，开机实测必走代理）**：
   - 设备与账号鉴权：`device.auth.xboxlive.com`、`title.mgt.xboxlive.com`、`title.auth.xboxlive.com`、`login.live.com`、`user.auth.xboxlive.com`、`xsts.auth.xboxlive.com`、`xgrant.xboxlive.com`、`accounts.xboxlive.com`
   - 主页服务与商店：`plaid.xboxservices.com`、`aqua.xboxservices.com`、`silver.xboxservices.com`、`contentaccess.exp.xboxservices.com`、`cms-assets.xboxservices.com`、`catalog.gamepass.com`、`images-eds-ssl.xboxlive.com`、`store-images.s-microsoft.com`
-- **保持直连（48 个，NAT / 联机 / 云存档 / 远程游玩 / 证书 / 更新）**：
+- **云存档 / 成就 / 好友 / 实时状态（`v1.3` 三端统一并入代理，轻量 JSON）**：
+  - `titlestorage.xboxlive.com`、`achievements.xboxlive.com`、`userstats.xboxlive.com`、`xflight.xboxlive.com`、`clubhub.xboxlive.com`、`comments.xboxlive.com`、`eplists.xboxlive.com`、`peoplehub.xboxlive.com`、`titlehub.xboxlive.com`、`profile.xboxlive.com`、`privacy.xboxlive.com`、`userpresence.xboxlive.com`、`usertitles.xboxlive.com`、`xblmessaging.xboxlive.com`、`avty.xboxlive.com`、`mediahub.xboxlive.com`、`rta.xboxlive.com`、`notify.xboxlive.com`、`notificationinbox.xboxlive.com`
+- **始终保持直连（NAT / 联机匹配 / 远程游玩 / 证书 / 更新 / 遥测）**：
   - **NAT 与连通检测**：`xbox.ipv6.microsoft.com`、`www.msftconnecttest.com`
-  - **联机匹配 / 云存档 / 成就**：`sessiondirectory.xboxlive.com`、`titlestorage.xboxlive.com`、`achievements.xboxlive.com`
+  - **联机匹配房间**：`sessiondirectory.xboxlive.com`
   - **主机远程游玩（Remote Play）**：`streaming.xboxlive.com`、`xccs.xboxlive.com`
   - **证书校验**：`xkms.xboxlive.com`、`cert.mgt.xboxlive.com`、`ocsp.digicert.com`、`oneocsp.microsoft.com`、`status.geotrust.com`、`ctldl.windowsupdate.com`
   - **系统更新、数字授权与配件**：`update.xboxlive.com`、`tas02.sls.update.microsoft.com`、`tas02.cwsapp.update.microsoft.com`、`licensing.mp.microsoft.com`、`displaycatalog.mp.microsoft.com`、`collections.mp.microsoft.com`、`xbaccessories-bhf7bsbfgxdpbrg4.b02.azurefd.net`
-  - **好友/消息/通知/遥测与杂项**：`peoplehub`、`titlehub`、`profile`、`privacy`、`userpresence`、`usertitles`、`userstats`、`xblmessaging`、`clubhub`、`comments`、`eplists`、`avty`、`mediahub`、`rta`、`notify`、`notifier`、`xnotify`、`notificationinbox`、`xflight`（均为 `.xboxlive.com`），以及 `client.wns.windows.com`、`settings-win.data.microsoft.com`、`v10/v20.events.data.microsoft.com`、`arc.msn.com`、`res.public.onecdn.static.microsoft`、`continuum.dds.microsoft.com`、`activity.windows.com`
+  - **其余通知与遥测杂项**：`notifier.xboxlive.com`、`xnotify.xboxlive.com`、`client.wns.windows.com`、`settings-win.data.microsoft.com`、`v10/v20.events.data.microsoft.com`、`arc.msn.com`、`res.public.onecdn.static.microsoft`、`continuum.dds.microsoft.com`、`activity.windows.com`
   - *(注：主机开机还会查询一次 `discord.com`；如平时不在主机上使用 Discord 语音保持直连即可，有语音需求再将其加入主机白名单。)*
 
 </details>
@@ -414,21 +420,22 @@ xbox-mode cn       # 下完后 1 秒切回国内满速
 </details>
 
 <details>
-<summary><b>Q5：开启登录鉴权走代理后，节点怎么选？节点故障时主机怎么办？</b></summary>
+<summary><b>Q5：开启登录鉴权走代理后，节点怎么选？为什么过一段时间会自己变回自动测速？</b></summary>
 
 <br />
 
-1. **建议固定单地区稳定节点**：把 `PROXY_GROUP` 手动选定在单一低延迟稳定节点（而非频繁跨国自动测速切换），避免微软认证体系因短时间内登录 IP 跨国家跳变而触发安全校验。
-2. **节点故障应急**：若仅希望“满速下载 + 封面秒刷”且不让主机开机登录依赖代理，可将模板中 `192.168.1.80/32` 下的登录域删掉（只留 6 个封面域）；若保留全套规则但节点临时故障，在路由面板切至可用节点或临时开启网易 UU 路由器插件即可绕过。
+1. **建议固定单地区稳定节点**：把 `PROXY_GROUP` 手动选定在单一低延迟稳定节点（而非频繁跨国自动测速切换），避免微软认证与云存档体系因短时间内出口 IP 跳变而异常。
+2. **防止订阅自动刷新重置手动节点（重要）**：`sing-box` / `ShellCrash` 在机场订阅定时热更新后可能丢失当前手动选中的节点并退回默认组。建议在 `experimental.json` 中启用内存级记忆：`"cache_file": { "enabled": true, "path": "/tmp/ShellCrash/cache.db", "store_fakeip": false }`（切勿将订阅注入的节点名硬编码到 `selector.default`，否则启动校验会报错）。
+3. **节点故障应急**：若仅希望“满速下载 + 封面秒刷”且不让主机开机登录依赖代理，可将模板中 `192.168.1.80/32` 下的登录域删掉（只留 6 个封面域）；若保留全套规则但节点临时故障，在路由面板切至可用节点或临时开启网易 UU 路由器插件即可绕过。
 
 </details>
 
 <details>
-<summary><b>Q6：为什么 Xbox 主机与手机/PC App 的代理域名要分层？</b></summary>
+<summary><b>Q6：为什么 Xbox 主机、PC 和手机可以共用一套统一代理规则，又有哪些必须保留直连？</b></summary>
 
 <br />
 
-主机端涉及 **NAT / Teredo 检测（`xbox.ipv6.microsoft.com`）、联机匹配（`sessiondirectory.xboxlive.com`）、游戏授权（`licensing.mp.microsoft.com`）与远程游玩串流（`streaming.xboxlive.com`、`xccs.xboxlive.com`）**，这些接口放在国内直连或交给游戏加速器处理最稳定；而手机/PC 端没有主机远程游玩与主机 NAT 问题，额外将 `rta.xboxlive.com` 等轻量接口放进代理反而能消除直连超时。
+从 `v1.3` 起，模板已将 **云存档（`titlestorage.xboxlive.com`）、成就战绩、RTA 实时状态与 `playfabapi.com` / `microsoftcasualgames.com`** 在主机、PC 与手机三端统一走代理，彻底消除跨平台云存档与登录出口分裂；同时严守 4 条直连底线：**游戏下载大流量 CDN**、**商店传递优化地理调度（`dsp.mp.microsoft.com`）**、**NAT / Teredo 与联机匹配（`ipv6.microsoft.com`、`sessiondirectory.xboxlive.com`）**，以及 **远程游玩串流（`streaming.xboxlive.com`、`xccs.xboxlive.com`）**。
 
 </details>
 
@@ -461,9 +468,9 @@ openwrt-xbox-fullspeed-kit/
 │   ├── clash-mihomo/
 │   │   └── xbox-rules-example.yaml                  # Clash / Mihomo / OpenClash / Nikki 分流模板
 │   ├── domains/
-│   │   ├── xbox-download-direct.list                # 下载大流量强制直连清单 (客户端通用)
+│   │   ├── xbox-download-direct.list                # 下载、地理调度与远程串流直连清单 (通用)
 │   │   ├── xbox-auth-and-services-proxy.list        # 封面 + 核心登录鉴权 + 主页服务代理清单
-│   │   └── xbox-mobile-app-extra-proxy.list         # 手机/PC Xbox App 额外轻量接口清单
+│   │   └── xbox-mobile-app-extra-proxy.list         # 三端统一：云存档、成就、RTA 与 PlayFab 代理清单
 │   └── singbox-shellcrash/
 │       ├── dns.xbox-example.json                    # sing-box / ShellCrash Mix DNS 模板
 │       └── route.xbox-example.json                  # sing-box / ShellCrash 路由分流模板

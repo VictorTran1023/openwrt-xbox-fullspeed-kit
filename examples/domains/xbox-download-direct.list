@@ -1,6 +1,6 @@
-# Xbox / Microsoft Store Bulk Download Domains (MUST stay DIRECT / HTTP 302)
+# Xbox / Microsoft Store Bulk Download & Direct Domains (MUST stay DIRECT / HTTP 302)
 # 适用客户端：sing-box / Mihomo / Clash / OpenClash / Nikki / HomeProxy / v2rayN / MosDNS 等
-# 说明：以下域名均为大流量安装包下载或国服 CDN，切勿放入代理规则中，以免消耗节点流量或降低速度。
+# 说明：以下域名均为大流量安装包下载、传递优化地理调度或主机联机/串流域名，切勿放入代理规则中。
 
 # --- 1. HTTP 302 重定向国际下载与 SRV 落点域名 (13 个) ---
 assets1.xboxlive.com
@@ -31,6 +31,16 @@ d2.xboxlive.cn
 dlassets.xboxlive.cn
 dlassets2.xboxlive.cn
 
-# --- 4. 微软商店 / 系统组件 / SSL 下载域名 (不做 302，保持本地直连) ---
+# --- 4. 微软商店 / 系统组件 / Windows 传递优化地理调度域名 (保持本地直连，不做 302) ---
+# 注意：dsp.mp.microsoft.com 负责检测下载网络归属地（如 geo/geover/cp*/kv*/array*.prod.do.dsp.mp.microsoft.com）；
+# 若误走代理会导致微软商店派发海外慢速下载节点！
 delivery.mp.microsoft.com
+dsp.mp.microsoft.com
 dlassets-ssl.xboxlive.com
+ipv6.microsoft.com
+
+# --- 5. 局域网远程游玩串流与主机联机匹配 (保持直连，切勿走代理) ---
+streaming.xboxlive.com
+xccs.xboxlive.com
+sessiondirectory.xboxlive.com
+xbox.ipv6.microsoft.com

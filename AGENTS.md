@@ -12,9 +12,9 @@
 - `examples/singbox-shellcrash/` — `ShellCrash` / `sing-box 1.12+` Mix 模板（`dns.xbox-example.json`、`route.xbox-example.json`）。
 - `examples/clash-mihomo/xbox-rules-example.yaml` — `Clash` / `Mihomo` / `OpenClash` / `Nikki` 分流与 `fake-ip-filter` 模板。
 - `examples/domains/` — 客户端无关纯域名清单：
-  - `xbox-download-direct.list`（大流量下载与 SRV 调度直连）
+  - `xbox-download-direct.list`（大流量下载、传递优化地理调度、远程串流与联机直连）
   - `xbox-auth-and-services-proxy.list`（商店封面 + 核心登录鉴权与主页服务代理）
-  - `xbox-mobile-app-extra-proxy.list`（手机/PC Xbox App 额外轻量接口，含 `rta.xboxlive.com`）
+  - `xbox-mobile-app-extra-proxy.list`（主机/PC/手机三端统一：云存档、成就战绩、RTA 推送与 PlayFab 游戏后端）
 
 ---
 
@@ -61,4 +61,6 @@ Verify after deployment:
 3. **Strict Rule Precedence**:
    - Proxy rules for cover/catalog (`images-eds*`, `store-images*`, `catalog.gamepass.com`) and auth/service domains (`sisu.xboxlive.com`, `auth.xboxlive.com`, `accounts.xboxlive.com`, `xboxservices.com`, `login.live.com`, etc.) **MUST** appear **before** `xboxlive.com -> DIRECT` and any `.*\.*\.xboxlive\.com` direct regex.
    - Console (`192.168.x.80/32`) rules **MUST** appear before global rules, and **MUST NOT** include `streaming.xboxlive.com` (Remote Play) or download CDNs.
-4. **Never Proxy Bulk Downloads**: `assets1/2.xboxlive.com`, `xvcf1/2.xboxlive.com`, `d1/2.xboxlive.com`, `dlassets1/2.xboxlive.com`, `dlassets-ssl.xboxlive.com`, `*.xboxlive.cn`, SRV CDNs, and `delivery.mp.microsoft.com` must stay `DIRECT` / `HTTP 302`.
+4. **Never Proxy Bulk Downloads or Store Geo-Dispatch**: `assets1/2.xboxlive.com`, `xvcf1/2.xboxlive.com`, `d1/2.xboxlive.com`, `dlassets1/2.xboxlive.com`, `dlassets-ssl.xboxlive.com`, `*.xboxlive.cn`, SRV CDNs, `delivery.mp.microsoft.com`, and `dsp.mp.microsoft.com` (`geo`/`geover`/`cp*`/`kv*`/`array*.prod.do.dsp.mp.microsoft.com`) must stay `DIRECT` / `HTTP 302`. Putting `dsp.mp.microsoft.com` into proxy causes Windows Delivery Optimization to dispatch overseas raw HTTP IPs instead of domestic ISP CDNs. (`fe3cr.delivery.mp.microsoft.com` / `fe2cr.update.microsoft.com` use Microsoft's internal Windows Update Root CA—normal `403/404` under `curl -k`—and must stay `DIRECT`.)
+5. **Three-End Unified Cloud Saves & Remote Play**: Keep `titlestorage.xboxlive.com`, `achievements.xboxlive.com`, `userstats.xboxlive.com`, `playfabapi.com`, and `microsoftcasualgames.com` in proxy together with auth domains across Console/PC/Mobile so cloud-save tokens and storage never split exit IPs; keep `streaming.xboxlive.com`, `xccs.xboxlive.com`, `sessiondirectory.xboxlive.com`, and `ipv6.microsoft.com` on `DIRECT`.
+6. **`sing-box` / `ShellCrash` Selector Persistence**: Enable `"cache_file": { "enabled": true, "path": "/tmp/ShellCrash/cache.db", "store_fakeip": false }` in `experimental.json` so periodic provider hot-reloads never reset manual node selection; restart via `/etc/ShellCrash/start.sh` and **never** put dynamic provider node tags into static `selector.default`.
